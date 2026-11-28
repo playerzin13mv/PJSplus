@@ -1,0 +1,43 @@
+name: Build PJS+ APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Baixar o PDF.js
+        run: |
+          set -e
+          DEST=app/src/main/assets/pdfjs
+          mkdir -p "$DEST" tmp_pdfjs
+          curl -fL -o pdfjs.zip https://github.com/mozilla/pdf.js/releases/download/v4.10.38/pdfjs-4.10.38-legacy-dist.zip
+          unzip -q pdfjs.zip -d tmp_pdfjs
+          VIEWER=$(find tmp_pdfjs -name viewer.html | head -n1)
+          ROOT=$(dirname "$(dirname "$VIEWER")")
+          echo "raiz do PDF.js: $ROOT"
+          cp -r "$ROOT"/. "$DEST"/
+          rm -f "$DEST"/web/compressed.tracemonkey-pldi-09.pdf
+          ls "$DEST" "$DEST"/web | head -n 40
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compilar
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PJS-plus-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
