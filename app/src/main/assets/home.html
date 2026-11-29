@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PJS+</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         background: #ffffff; color: #000000; font-family: sans-serif; text-align: center; }
+  h1 { font-size: 64px; margin: 0 0 8px; letter-spacing: 2px; }
+  p { margin: 0 24px 40px; font-size: 16px; color: #333333; }
+  button { font-size: 22px; padding: 18px 40px; background: #000000; color: #ffffff;
+           border: 3px solid #000000; border-radius: 8px; }
+  button:active { background: #ffffff; color: #000000; }
+</style>
+</head>
+<body>
+  <h1>PJS+</h1>
+  <p>Leitor de PDF com JavaScript</p>
+  <button id="abrir">ABRIR PDF</button>
+  <script>
+    document.getElementById("abrir").addEventListener("click", function () {
+      if (window.Android && Android.pickPdf) Android.pickPdf();
+    });
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # PJS+
 
 Leitor de PDF para celular que roda JavaScript de PDF (formularios + scripts).
-Usa o PDF.js dentro de um WebView. Ja vem com o Minecraft PDF como arquivo inicial.
+Usa o PDF.js dentro de um WebView.
 
 ## Como gerar o APK
 1. Suba esta pasta pro GitHub (branch main).
@@ -11,6 +11,7 @@ Usa o PDF.js dentro de um WebView. Ja vem com o Minecraft PDF como arquivo inici
 O workflow baixa o PDF.js sozinho, entao nao precisa colocar ele no repositorio.
 
 ## Uso
-- Abre direto no minecraft.pdf.
-- Menu do PDF.js (tres pontinhos) -> "Abrir arquivo" pra escolher outro PDF.
+- O app abre numa tela inicial com o botao ABRIR PDF.
+- Escolha o PDF (ex.: minecraft.pdf) no seletor de arquivos.
 - Tambem aparece em "Abrir com" quando voce toca num PDF.
+- Botao voltar do celular volta pra tela inicial.
